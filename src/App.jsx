@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Navbar from "./components/Navbar"
 import Shop from "./pages/Shop"
 import Home from "./pages/Home"
+import Footer from "./components/Footer"
 
 
 function App() {
@@ -21,9 +22,7 @@ function App() {
   </main>
  
  {/* footer */}
- <footer className="bg-slate-900 h-80">
-  footer
- </footer>
+ <Footer/>
   </div>
   </BrowserRouter>
   )
