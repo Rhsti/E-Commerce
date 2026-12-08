@@ -1,5 +1,5 @@
 
-function Category({products, setSelectedCategory}) {
+function Category({products, onCategorySelect}) {
 const  categories = [
      { name: "Women", value: "women" },
     { name: "Men", value: "men" },
@@ -12,7 +12,7 @@ const  categories = [
       {categories.map(category => {
         const product = products.find((product) => product.category === category.value);
         return (
-          <div onClick={() => setSelectedCategory(category.value)} key={category.value} className="relative">
+          <div onClick={() => onCategorySelect(category.value)} key={category.value} className="relative">
              <img   className="w-full h-48 object-cover 
              rounded-xl" src={product?.image} alt={product?.title} />
           <div className="absolute bottom-5 left-5 text-white">

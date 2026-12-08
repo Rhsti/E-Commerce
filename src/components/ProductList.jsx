@@ -1,15 +1,13 @@
-import { FaArrowRight } from "react-icons/fa";
+import { FaStar } from 'react-icons/fa6';
 
-function ProductList({productFilter, setSelectedCategory}) {
+function ProductList({productFilter}) {
     const products = productFilter.slice(0, 8)
   return (
-    <section className="mt-10 mb-2 py-10 bg-gray-100 min-h-screen">
+    <section className="mt-10 mb-2 py-10 min-h-screen">
       <div className="flex flex-col md:flex-row 
       md:justify-around pt-4 items-center">
         <h2 className="text-3xl italic  font-medium">Featured Products</h2>
-       <button  className="text-1xl font-medium text-blue-300" onClick={() => setSelectedCategory("all")}>
-        Show all products <FaArrowRight className="inline"/>
-        </button>
+      
       </div>
       
        <div  className="grid grid-cols-1  xl:grid-cols-4 md:grid-cols-2 
@@ -19,9 +17,23 @@ function ProductList({productFilter, setSelectedCategory}) {
             <div key={product._id} className=" bg-sky-100  w-full h-125
             rounded-2xl " >
             <img className="w-full h-80 object-cover 
-             rounded-xl p-3 " src={product.image} alt={product.title} />
-            <p className="pl-1 font-bold mb-1 text-2xl" >{product.title}</p>
-             <p className="pl-1  mb-1 ">Rating {product.rating}</p>
+             rounded-xl" src={product.image} alt={product.title} />
+            <p className="pl-1 font-bold my-1 text-2xl" >{product.title}</p>
+              <div className="flex items-center gap-1 pl-1 mb-2">
+                {[1,2,3,4,5].map((star) => (
+                 <FaStar 
+                  key={star}
+                  className={
+                    star <= Number(product.rating)
+                      ? "text-yellow-400"
+                      : "text-gray-300"
+                  }/>
+                  
+                ))}
+                 <span className="text-sm text-gray-600 ml-1">
+                ({product.rating})
+              </span>
+              </div>
              <p className="pl-1  mb-3 text-2xl font-bold  ">${product.price}</p>
              <div className="w-full px-4">
 

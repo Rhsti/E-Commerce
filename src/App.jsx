@@ -8,13 +8,13 @@ import Footer from "./components/Footer"
 function App() {
   return (
     <BrowserRouter>
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gray-200">
       {/* Navbar */}
     <Navbar/>
 
   
   {/* main */}
-  <main className="bg-gray-200 min-h-screen">
+  <main className=" min-h-screen pb-8">
   <Routes >
     <Route path="/" element={<Home/>}/>
     <Route path="/shop" element={<Shop/>}/>
