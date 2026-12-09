@@ -1,8 +1,9 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import useProducts from '../hooks/useProducts'
 import { FaArrowRight } from 'react-icons/fa';
 import { useState } from 'react';
 import { FaStar } from 'react-icons/fa6';
+import ProductSkeleton from '../components/ProductSkeleton';
 function Shop() {
   const {products,loading,error} = useProducts()
 const [searchParams, setSearchParams] = useSearchParams();
@@ -166,18 +167,37 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
     <div className="grid grid-cols-1  xl:grid-cols-4 md:grid-cols-2 
        gap-6  md:pt-25 px-5 pt-20 ">
         
-        {sortedProducts.length == 0 && <p>There no products.</p>}
-         {loading && <p>Loading products...</p>}
+        
+    {/* Loading skeletons */}
+   {loading &&
+      Array.from({ length: 8 }).map((_, index) => (
+        <ProductSkeleton key={index} />
+      ))
+    }
 
-        {error && <p role="alert">Error: {error}</p>}
+    {/* Error message */}
+    {!loading && error && (
+      <p role="alert" className="text-red-500">
+        Error: {error}
+      </p>
+    )}
+
+    {/* Empty products */}
+    {!loading && !error && sortedProducts.length === 0 && (
+      <p className="text-gray-500 text-lg">
+        No products found.
+      </p>
+    )}
+
     
       
-       {!loading && !error && (
+    {!loading && !error && sortedProducts.length > 0 && (
+
         <>
       
         {sortedProducts.map((product) => (
-         
-         
+       
+         <Link to={`/product/${product.id}`}>
          <div key={product._id} className=" bg-sky-100  w-full md:h-100 h-125
             rounded-2xl " >
               
@@ -208,7 +228,7 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
             </div>
             </div>
         
-            
+          </Link>  
         ))}
 
         

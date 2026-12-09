@@ -12,7 +12,8 @@ const  categories = [
       {categories.map(category => {
         const product = products.find((product) => product.category === category.value);
         return (
-          <div onClick={() => onCategorySelect(category.value)} key={category.value} className="relative">
+          <div onClick={() => onCategorySelect(category.value)}
+           key={category.value} className="relative cursor-pointer">
              <img   className="w-full h-48 object-cover 
              rounded-xl" src={product?.image} alt={product?.title} />
           <div className="absolute bottom-5 left-5 text-white">

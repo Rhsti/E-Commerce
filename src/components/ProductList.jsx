@@ -1,4 +1,5 @@
 import { FaStar } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
 
 function ProductList({productFilter}) {
     const products = productFilter.slice(0, 8)
@@ -14,7 +15,9 @@ function ProductList({productFilter}) {
        gap-6  md:pt-25 px-5 pt-20 ">
 
         {products.map((product) => (
-            <div key={product._id} className=" bg-sky-100  w-full h-125
+          <Link to={`/product/${product._id}`}  key={product._id} 
+          className="block">
+            <div  className=" bg-sky-100  w-full h-125
             rounded-2xl " >
             <img className="w-full h-80 object-cover 
              rounded-xl" src={product.image} alt={product.title} />
@@ -41,6 +44,7 @@ function ProductList({productFilter}) {
               py-2 w-full text-white cursor-pointer '>Add to Cart</button>
             </div>
             </div>
+          </Link>
         ))}
        </div>
       
