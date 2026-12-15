@@ -4,6 +4,8 @@ import { FaArrowRight } from 'react-icons/fa';
 import { useState } from 'react';
 import { FaStar } from 'react-icons/fa6';
 import ProductSkeleton from '../components/ProductSkeleton';
+import useCartStore from '../store/cartStore'
+
 function Shop() {
   const {products,loading,error} = useProducts()
 const [searchParams, setSearchParams] = useSearchParams();
@@ -13,7 +15,7 @@ const [maxPrice, setMaxPrice] = useState("");
 const [minRating, setMinRating] = useState("0");
 const [sortBy, setSortBy] = useState("default");
 const selectedCategory = searchParams.get("category") || "all";
-
+const addToCart = useCartStore((state) => state.addToCart)
 
  const filteredProducts = products.filter((product) => {
       const matchesCategory =
@@ -197,10 +199,10 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
       
         {sortedProducts.map((product) => (
        
-         <Link to={`/product/${product.id}`}>
          <div key={product._id} className=" bg-sky-100  w-full md:h-100 h-125
             rounded-2xl " >
-              
+            <Link to={`/product/${product._id}`}  key={product._id}>
+
             <img className="w-full md:h-50 h-80 object-cover 
              rounded-xl " src={product.image} alt={product.title} />
             <p className="pl-1 font-bold my-1 text-2xl" >{product.title}</p>
@@ -221,14 +223,17 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
               </span>
             </div>
              <p className="pl-1  mb-3 text-2xl font-bold  ">${product.price}</p>
+                </Link>
              <div className="w-full px-4">
 
              <button className='bg-black rounded-2xl
-              py-2 w-full text-white cursor-pointer '>Add to Cart</button>
+              py-2 w-full text-white cursor-pointer '
+              onClick={() => addToCart(product,1)}>Add to Cart</button>
+           
             </div>
             </div>
         
-          </Link>  
+         
         ))}
 
         

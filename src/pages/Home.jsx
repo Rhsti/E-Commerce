@@ -15,11 +15,6 @@ const { products,loading, error} = useProducts();
 
  
   const featuredProducts = products.slice(0, 8);
-// const [selectedCategory,setSelectedCategory] = useState('all');
-
-// const productFilter = 
-// selectedCategory === 'all' ? 
-// products : products.filter((product) => product.category === selectedCategory)
 return (
  <>
        {/* header */}
