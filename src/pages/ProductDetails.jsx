@@ -2,6 +2,8 @@ import { useParams } from "react-router-dom";
 import useProducts from "../hooks/useProducts";
 import { useState } from "react";
 import useCartStore from "../store/cartStore";
+import useFavoriteStore from "../store/favoriteStore";
+import { FaHeart } from "react-icons/fa";
 
 function ProductDetails() {
   const {products, loading, error} = useProducts();
@@ -11,76 +13,114 @@ function ProductDetails() {
   const addToCart = useCartStore(
   (state) => state.addToCart
 );
+const addToFavorites = useFavoriteStore(
+  (state) => state.addToFavorites
+)
    const product = products.find((product) => (
      String(product._id) === id
    ))
 const totalPrice = product ? product.price * quantity : 0;  
-  return (
-    <div>
-      { loading &&  <p>Loading...</p>}
-      {!loading && error && (
-      <p>Error: {error}</p>
-      )}
-     {!loading && !error && !product && (
-      <p>Product not found.</p>
-     )}
-     {!loading && !error && product  && (
-    <section className="grid grid-cols-1 md:grid-cols-2 gap-10 p-8 md:p-16">
-
-   <div className="bg-white h-130 rounded-2xl">
-     <img
-      src={product.image}
-      alt={product.title}
-      className="lg:w-full w-70 md:ml-15 ml-5 lg:ml-0  h-120 mt-4 object-contain rounded-2xl "
-    />
-
-   </div>
-    <div className="flex flex-col justify-center ">
-      <h1 className="text-4xl font-bold mb-4">
-        {product.title}
-      </h1>
-
-      <p className="text-2xl font-bold mb-4">
-        Total: ${totalPrice.toFixed(2)}
-      </p>
-
-      <p className="text-gray-700 mb-6">
-        {product.description}
-      </p>
-        <div className="flex md:flex-row flex-col items-center gap-4 my-6">
-       <div className="flex items-center gap-4 my-6 bg-gray-50 rounded-full 
-       px-9 py-3 w-full  justify-center">
-         
-      <button
-        onClick={() => setQuantity(quantity - 1)}
-        disabled={quantity === 1}
-      >
-        -
-      </button>
-
-      <span>{quantity}</span>
-
-      <button
-        onClick={() => setQuantity(quantity + 1)}
-      >
-        +
-      </button>
-       </div>
-      <button   onClick={() => addToCart(product, quantity)}
-  className="bg-black text-white rounded-full py-3 px-9 w-full md:ml-4">
-        Add to Cart
-      </button>
-    </div>
-
-      
-    </div>
-    
-  </section>
   
-     )}
-   
-    </div>
-  )
+return (
+  <div className="bg-gray-200">
+
+    {loading && <p>Loading...</p>}
+
+    {!loading && error && (
+      <p>Error: {error}</p>
+    )}
+
+    {!loading && !error && !product && (
+      <p>Product not found.</p>
+    )}
+
+    {!loading && !error && product && (
+      <section className="grid grid-cols-1 md:grid-cols-2
+        gap-8 lg:gap-12 max-w-7xl mx-auto
+        px-4 sm:px-6 lg:px-8 py-10" >
+
+        {/* Product image */}
+        <div className="bg-white rounded-2xl p-4
+          flex items-center justify-center
+          w-full min-h-[350px] md:min-h-[450px]" >
+
+          <img
+            src={product.image}
+            alt={product.title}
+            className="w-full h-[320px] md:h-[420px]
+              object-contain rounded-xl"
+          />
+        </div>
+
+        {/* Product info */}
+        <div className="flex flex-col justify-center">
+
+          <h1 className="text-2xl sm:text-3xl
+            lg:text-4xl font-bold mb-4">
+            {product.title}
+          </h1>
+
+          <p className="text-2xl font-bold mb-4">
+            Total: ${totalPrice.toFixed(2)}
+          </p>
+
+          <p className="text-gray-700 leading-relaxed mb-6">
+            {product.description}
+          </p>
+
+          {/* Quantity and Cart */}
+          <div className="flex flex-col sm:flex-row
+            items-center gap-4 my-4">
+
+            <div className="flex items-center justify-center
+              gap-6 bg-white rounded-full px-8 py-3 w-full">
+
+              <button
+                onClick={() =>
+                  setQuantity((q) => Math.max(1, q - 1))
+                }
+              >
+                -
+              </button>
+
+              <span>{quantity}</span>
+
+              <button
+                onClick={() =>
+                  setQuantity((q) => q + 1)
+                }
+              >
+                +
+              </button>
+
+            </div>
+             
+            <button
+              onClick={() => addToCart(product, quantity)}
+              className="bg-black text-white rounded-full
+                py-3 px-8 w-full hover:bg-gray-800
+                transition duration-300"
+            >
+              Add to Cart
+            </button>
+            <button
+                  onClick={() => addToFavorites(product)}
+                  className="bg-black text-white rounded-full
+                py-3 px-8 w-full hover:bg-gray-800
+                transition duration-300"
+                >
+                 <FaHeart className="inline" />
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+    )}
+
+  </div>
+);
+
 }
 
 export default ProductDetails

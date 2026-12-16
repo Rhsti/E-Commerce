@@ -2,6 +2,7 @@ import { FaStar } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import  useCartStore  from '../store/cartStore';
 
+
 function ProductList({productFilter}) {
     const products = productFilter.slice(0, 8)
     const addToCart = useCartStore((state) => state.addToCart)
@@ -14,13 +15,13 @@ function ProductList({productFilter}) {
       </div>
       
        <div  className="grid grid-cols-1  xl:grid-cols-4 md:grid-cols-2 
-       gap-6  md:pt-25 px-5 pt-20 ">
+       gap-6  md:pt-25 px-5 pt-20 " >
 
         {products.map((product) => (
          
             <div  className=" bg-sky-100  w-full h-125
-            rounded-2xl " >
-               <Link to={`/product/${product._id}`}  key={product._id} 
+            rounded-2xl " key={product._id} >
+               <Link to={`/product/${product._id}`}   
           className="block">
             <img className="w-full h-80 object-cover 
              rounded-xl" src={product.image} alt={product.title} />
