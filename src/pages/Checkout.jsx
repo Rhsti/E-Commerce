@@ -2,10 +2,13 @@
 import { useForm } from "react-hook-form";
 import useCartStore from "../store/cartStore";
 import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useState } from "react";
+import { MdError } from "react-icons/md";
 
 function Checkout() {
   const cart = useCartStore((state) => state.cart);
+  const [paymentStatus, setPaymentStatus] = useState("idle");
+
    
   const subtotal = cart.reduce(
   (total, item) => total + item.price * item.quantity,
@@ -20,23 +23,33 @@ const clearCart = useCartStore(
 );
 
 const navigate = useNavigate();
-
-useEffect(() => {
-  if (cart.length === 0) {
-    
-    navigate("/cart");
-
-  }
-}, [cart, navigate]);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
- const onSubmit = (data) => {
+const onSubmit = async (data) => {
+  if (cart.length === 0) {
+    navigate("/cart");
+    return;
+  }
+
+  setPaymentStatus("processing");
+
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
+  if (data.cardNumber.endsWith("0000")) {
+    setPaymentStatus("failed");
+    return;
+  }
+
   const order = {
-    customer: data,
+    customer: {
+      name: data.name,
+      email: data.email,
+      address: data.address,
+    },
     products: cart,
     subtotal,
     shipping,
@@ -44,12 +57,13 @@ useEffect(() => {
     createdAt: new Date().toISOString(),
   };
 
-  console.log("Order placed:", order);
-  navigate("/order-success");
+  console.log("Payment successful:", order);
+
   clearCart();
-  
-   
+  setPaymentStatus("success");
+  navigate("/order-success");
 };
+
 
 
   return (
@@ -110,13 +124,91 @@ useEffect(() => {
             </p>
           )}
         </div>
+        
+      {/* Fake payment*/}
+      <div>
+        <label>Card Number (Demo)</label>
+        <input
+          {...register("cardNumber", {
+            required: "Card number is required",
+            pattern: {
+              value: /^[0-9]{16}$/,
+              message: "Enter exactly 16 digits",
+            },
+          })}
+          maxLength={16}
+          inputMode="numeric"
+          className="w-full border p-3 rounded-lg mt-2"
+          placeholder="1234567890123456"
+        />
+        {errors.cardNumber && (
+          <p className="text-red-500">
+            {errors.cardNumber.message}
+          </p>
+        )}
+      </div>
+
+      
+      <div>
+        <label>Expiry Date</label>
+        <input
+          {...register("expiry", {
+            required: "Expiry date is required",
+            pattern: {
+              value: /^(0[1-9]|1[0-2])\/[0-9]{2}$/,
+              message: "Use MM/YY format",
+            },
+          })}
+          className="w-full border p-3 rounded-lg mt-2"
+          placeholder="12/28"
+        />
+        {errors.expiry && (
+          <p className="text-red-500">
+            {errors.expiry.message}
+          </p>
+        )}
+      </div>
+
+    
+      <div>
+        <label>CVV</label>
+        <input
+          {...register("cvv", {
+            required: "CVV is required",
+            pattern: {
+              value: /^[0-9]{3,4}$/,
+              message: "Enter 3 or 4 digits",
+            },
+          })}
+          maxLength={4}
+          inputMode="numeric"
+          className="w-full border p-3 rounded-lg mt-2"
+          placeholder="123"
+        />
+        {errors.cvv && (
+          <p className="text-red-500">
+            {errors.cvv.message}
+          </p>
+        )}
+      </div>
 
         <button
           type="submit"
+          disabled={paymentStatus === 'processing'}
           className="w-full bg-black text-white py-3 rounded-full"
         >
-          Place Order
+           {paymentStatus === "processing" ? 'Processing Payment...' : 
+              `Pay $${total.toFixed(2)}`
+            }
         </button>
+        
+      {paymentStatus === "failed" && (
+        <p className="text-red-500 text-center font-medium">
+            <MdError size={25} className="mx-auto inline mr-2"  />
+          Payment failed. Please try again.
+        </p>
+      )}
+     
       </form>
 
     <div className="bg-white p-6 rounded-xl mt-6">

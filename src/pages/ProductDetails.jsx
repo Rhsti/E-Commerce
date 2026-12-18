@@ -3,7 +3,8 @@ import useProducts from "../hooks/useProducts";
 import { useState } from "react";
 import useCartStore from "../store/cartStore";
 import useFavoriteStore from "../store/favoriteStore";
-import { FaHeart } from "react-icons/fa";
+import { FaHeart, FaStar } from "react-icons/fa";
+import ProductDetailsSkeleton from "./ProductDetailsSkeleton";
 
 function ProductDetails() {
   const {products, loading, error} = useProducts();
@@ -24,7 +25,7 @@ const totalPrice = product ? product.price * quantity : 0;
 return (
   <div className="bg-gray-200">
 
-    {loading && <p>Loading...</p>}
+    {loading && <ProductDetailsSkeleton/>}
 
     {!loading && error && (
       <p>Error: {error}</p>
@@ -63,7 +64,21 @@ return (
           <p className="text-2xl font-bold mb-4">
             Total: ${totalPrice.toFixed(2)}
           </p>
-
+           <div className="flex items-center gap-1 pl-1 mb-2">
+                          {[1,2,3,4,5].map((star) => (
+                           <FaStar 
+                            key={star}
+                            className={
+                              star <= Number(product.rating)
+                                ? "text-yellow-400"
+                                : "text-gray-300"
+                            }/>
+                            
+                          ))}
+                           <span className="text-sm text-gray-600 ml-1">
+                          ({product.rating})
+                        </span>
+           </div>
           <p className="text-gray-700 leading-relaxed mb-6">
             {product.description}
           </p>

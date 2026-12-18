@@ -1,8 +1,14 @@
+import { MdCheckCircle } from "react-icons/md";
 import { Link } from "react-router-dom";
 
 function OrderSuccess() {
   return (
     <div className="text-center py-20 px-4">
+       <MdCheckCircle
+        size={80}
+        className="text-green-600 mx-auto mb-4"
+      />
+
       <h1 className="text-4xl font-bold text-green-600 mb-4">
         Order Successful!
       </h1>
